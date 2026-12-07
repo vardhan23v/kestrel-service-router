@@ -109,7 +109,25 @@ class RoutingTests(unittest.TestCase):
         try:
             with urlopen("http://127.0.0.1:%d/" % server.server_address[1], timeout=3) as response:
                 page = response.read().decode()
-            self.assertIn("Route a service request", page)
+            self.assertIn("Service request intake", page)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
+    def test_frontend_assets_are_served_by_local_readme_server(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            for path, content_type, marker in (
+                ("/styles.css", "text/css", "--background"),
+                ("/app.js", "text/javascript", "/api/predict"),
+                ("/favicon.svg", "image/svg+xml", "<svg"),
+            ):
+                with urlopen("http://127.0.0.1:%d%s" % (server.server_address[1], path), timeout=3) as response:
+                    self.assertIn(content_type, response.headers.get("Content-Type", ""))
+                    self.assertIn(marker, response.read().decode())
         finally:
             server.shutdown()
             server.server_close()

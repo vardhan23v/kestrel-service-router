@@ -28,7 +28,7 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead. The t
 python app.py
 ```
 
-Open <http://127.0.0.1:8000>. The server binds to loopback by default. The browser screen submits one record to `POST /api/predict` and displays the suggested team and an employee-readable explanation. `GET /api/health` reports whether a model was loaded. If `model.joblib` is missing, the screen still opens and the API politely returns HTTP 503 with the training command. No model API is used.
+Open <http://127.0.0.1:8000>. The server binds to loopback by default. The responsive service desk screen submits one record to `POST /api/predict` and displays the suggested team and an employee-readable explanation. It checks `GET /api/health` and reports model availability; if `model.joblib` is missing, the screen still opens and the API politely returns HTTP 503 with the training command. No paid API or model API is used. The screen's Pewter design direction and API contract are documented in `docs/design.md` and `docs/api-contract.md`.
 
 Example request:
 
@@ -42,7 +42,7 @@ The response includes `team`, `reasons`, `review_recommended`, and a `decision_m
 
 ## Deploy to Vercel
 
-The project includes Vercel Python Functions for `/api/predict` and `/api/health`. From the project root, run `vercel link`, then `vercel deploy` for a preview and `vercel deploy --prod` for production. The frontend calls the same-origin function. `.vercelignore` excludes the original input pack, predictions, memo, and detailed evaluation from the deployment bundle; the trained model is included so predictions work. The Vercel URL is public unless the project is configured for production access protection.
+The project includes Vercel Python Functions for `/api/predict` and `/api/health`. From the project root, run `vercel link`, then `vercel deploy` for a preview and `vercel deploy --prod` for production. The frontend calls the same-origin function. `vercel.json` sets the page's content security policy and baseline security headers. `.vercelignore` excludes the original input pack, predictions, memo, and detailed evaluation from the deployment bundle; the trained model is included so predictions work. The Vercel URL is public unless the project is configured for production access protection.
 
 ## Validate and test
 

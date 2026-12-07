@@ -29,6 +29,23 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             self.send_json(200, {"status": "ok", "model_loaded": hasattr(self.server, "model_bundle")})
+        elif path in {"/styles.css", "/app.js", "/favicon.svg"}:
+            content_type = {
+                "/styles.css": "text/css; charset=utf-8",
+                "/app.js": "text/javascript; charset=utf-8",
+                "/favicon.svg": "image/svg+xml",
+            }[path]
+            try:
+                with open(os.path.join(ROOT, path.lstrip("/")), "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                self.wfile.write(body)
+            except OSError:
+                self.send_json(404, {"error": "Asset not found."})
         elif path == "/":
             try:
                 with open(os.path.join(ROOT, "index.html"), "rb") as f:
