@@ -85,6 +85,23 @@ class RoutingTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=3)
 
+    def test_missing_model_returns_setup_hint(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            body = json.dumps({"request_text": "Purifier leaks"}).encode()
+            request = Request("http://127.0.0.1:%d/api/predict" % server.server_address[1], data=body,
+                              headers={"Content-Type": "application/json"}, method="POST")
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request, timeout=3)
+            self.assertEqual(caught.exception.code, 503)
+            self.assertIn("Run the training step", caught.exception.read().decode())
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
 
 if __name__ == "__main__":
     unittest.main()
