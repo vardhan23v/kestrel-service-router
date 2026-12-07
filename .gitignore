@@ -1,0 +1,15 @@
+.venv/
+work/
+__pycache__/
+tests/__pycache__/
+*.py[cod]
+
+# Supplied operational data must stay local under ops-policy.pdf §10.
+*-train.csv
+*-test_unlabelled.csv
+*-resolution_log.csv
+*-teams.csv
+*-sample_submission.csv
+*-ops-policy.pdf
+*-email-thread.txt
+*-README.txt
