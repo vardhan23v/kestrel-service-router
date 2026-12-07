@@ -102,6 +102,19 @@ class RoutingTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=3)
 
+    def test_browser_screen_is_available(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen("http://127.0.0.1:%d/" % server.server_address[1], timeout=3) as response:
+                page = response.read().decode()
+            self.assertIn("Route a service request", page)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
 
 if __name__ == "__main__":
     unittest.main()
