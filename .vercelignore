@@ -1,7 +1,6 @@
 .git/
 .env*
 .vercel/
-index.html
 .venv/
 work/
 tests/

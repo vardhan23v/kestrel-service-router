@@ -40,7 +40,7 @@ The response includes `team`, `reasons`, `review_recommended`, and a `decision_m
 
 ## Deploy to Vercel
 
-The project includes Vercel Python Functions for `/api/predict` and `/api/health`. From the project root, run `vercel link`, then `vercel deploy` for a preview and `vercel deploy --prod` for production. The frontend calls the same-origin function. `.vercelignore` excludes the original input pack, predictions, memo, and detailed evaluation from the deployment bundle. Only `public/index.html` is served as a static asset; `model.joblib` is included in the prediction function bundle and is not exposed at a public file URL. The Vercel URL is public unless the project is configured for production access protection.
+The project includes Vercel Python Functions for `/api/predict` and `/api/health`. From the project root, run `vercel link`, then `vercel deploy` for a preview and `vercel deploy --prod` for production. The frontend calls the same-origin function. `.vercelignore` excludes the original input pack, predictions, memo, and detailed evaluation from the deployment bundle; the trained model is included so predictions work. The Vercel URL is public unless the project is configured for production access protection.
 
 ## Validate and test
 

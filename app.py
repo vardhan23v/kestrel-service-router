@@ -9,7 +9,6 @@ import joblib
 from routing import prediction_payload
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PUBLIC_DIR = os.path.join(ROOT, "public")
 MODEL_PATH = os.path.join(ROOT, "model.joblib")
 MAX_BODY_BYTES = 64 * 1024
 
@@ -32,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"status": "ok", "model_loaded": hasattr(self.server, "model_bundle")})
         elif path == "/":
             try:
-                with open(os.path.join(PUBLIC_DIR, "index.html"), "rb") as f:
+                with open(os.path.join(ROOT, "index.html"), "rb") as f:
                     body = f.read()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
