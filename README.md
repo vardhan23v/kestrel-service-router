@@ -2,6 +2,8 @@
 
 Local, no-API-key routing prototype built from the supplied Task 1 V2 pack. The prediction target is the historical `team_label` (the vendor bot's initial queue). This prototype meets the requested historical label-match bar, but it has **not** established that it reduces real misroutes. See [the memo](memo-to-ritu.md) and [evaluation evidence](evidence/evaluation.md) before any operational decision.
 
+**Live demo:** <https://kestrel-service-router.vercel.app>
+
 ## Requirements
 
 - Python 3.9 or newer

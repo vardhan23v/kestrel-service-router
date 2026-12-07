@@ -60,3 +60,5 @@ Not provided. The public GitHub repo and Vercel site are being created at the ac
 ## Github Repo Link (Public)
 
 [Public GitHub repository](https://github.com/vardhan23v/kestrel-service-router). This public-sharing choice conflicts with the included operations policy; raw input files are excluded from Git, while `predictions.csv` and `model.joblib` are included as requested.
+
+**Live Vercel demo:** https://kestrel-service-router.vercel.app
