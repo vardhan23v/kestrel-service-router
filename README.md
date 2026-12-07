@@ -38,6 +38,10 @@ curl -s http://127.0.0.1:8000/api/predict \
 
 The response includes `team`, `reasons`, `review_recommended`, and a `decision_margin`. A margin is only a ranking cue, not a probability. Do not send customer personal information to the demo; the request logs omit message bodies, but the service is not a production privacy or access-control system.
 
+## Deploy to Vercel
+
+The project includes Vercel Python Functions for `/api/predict` and `/api/health`. From the project root, run `vercel link`, then `vercel deploy` for a preview and `vercel deploy --prod` for production. The frontend calls the same-origin function. `.vercelignore` excludes the original input pack, predictions, memo, and detailed evaluation from the deployment bundle; the trained model is included so predictions work. The Vercel URL is public unless the project is configured for production access protection.
+
 ## Validate and test
 
 ```sh
@@ -47,8 +51,8 @@ python -m unittest discover -s tests -v
 
 `evidence/evaluation.md` records sample sizes, accuracy with Wilson intervals, macro F1, balanced accuracy, confusion analysis, the review cue, candidate comparison, data exclusions, and failure cases. The temporal holdout is the primary estimate because it resembles the later all-CRM test period. The score estimates historical label agreement, not dispatch correctness.
 
-## Data handling
+## Publication and data handling
 
-The supplied operations policy says customer and operational data must not be published or shared beyond the engagement team. Keep this folder private. Do not push the supplied data, model artifact, predictions, or evidence to a public repository or public Drive. If an approved engagement-team handoff is required, share only through an approved private channel. This project folder did not contain Git metadata, so no Git repository or public link was created.
+The supplied operations policy says customer and operational data must not be published or shared beyond the engagement team. The account owner explicitly requested a public GitHub repository and Vercel deployment despite that restriction. The public repository includes `predictions.csv` and `model.joblib`, both derived from the supplied operational records; this is a policy conflict. Raw input files are excluded from Git and the Vercel deployment bundle. No public Drive upload is part of this project.
 
 The local `model.joblib` is a trusted pickle-based artifact; load only the artifact produced by this project's `train_model.py`.

@@ -21,4 +21,4 @@ The policy's transfer and contact rates imply **₹18,91,070** in estimated hand
 2. Have agents record the intended team, any disagreement, the actual final team, transfers, and extra customer contacts. Review mixed requests such as purifier faults plus filter/warranty questions.
 3. At the end of two weeks, compare transfer rate and handling costs with the current bot, check errors by team and channel, and price local support. Retire the bot only if routing outcomes improve or hold steady and the full operating cost stays below the ₹3.20 lakh licence.
 
-The prototype, predictions, and evidence remain in the local project folder. The policy bars public sharing of operational data, so use an approved private engagement channel for any handoff.
+The account owner requested a public GitHub repository and Vercel demo. This conflicts with the policy's sharing restriction. The raw source pack is excluded from Git and the deployment bundle, but the public repository includes derived predictions and a model trained on those records. This exception should not be used to publish any raw service text or customer identifiers.

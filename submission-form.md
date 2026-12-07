@@ -27,7 +27,7 @@ Yes. The 90% label-match target is met, but I recommend shadow mode before retir
 - Historical timestamps in the resolution log are known by policy to be UTC-imported without conversion; I did not use resolution timestamps as model inputs.
 - Local service has no authentication, audit database, CRM integration, production monitoring, or access-control layer. It binds to loopback by default and is a prototype.
 - Model margins are not calibrated probabilities. Explanations summarize request text and team responsibilities; they are not causal explanations.
-- No public repository or Drive link is provided because the operations policy prohibits publishing or sharing these operational data outside the engagement team.
+- The account owner explicitly requested public GitHub and Vercel publishing. This conflicts with the operations policy's prohibition on publishing operational data; the repository includes derived predictions and a trained model. Raw source files are excluded from Git and the Vercel deployment bundle. No public Drive upload is part of this project.
 
 ## What did you deliberately leave out, and why that rather than something else?
 
@@ -45,13 +45,13 @@ OpenAI Codex coding assistant (GPT-6) helped inspect the pack, write the analysi
 
 ## Your Public Google Drive Link
 
-Not provided. The supplied operations policy says not to publish operational data or share it beyond the engagement team. Use an approved private engagement channel if one is available.
+Not provided. The public GitHub repo and Vercel site are being created at the account owner's request. This conflicts with the supplied policy; raw source data are excluded, but predictions and the trained model remain derived from that data.
 
 ## Someone picks this up on Monday and you are unreachable. The three things they need to know.
 
 1. Run `python train_model.py` to rebuild `model.joblib`, `predictions.csv`, and evaluation evidence from the local input pack; run `python -m unittest discover -s tests -v` for the included tests.
 2. `team_label` is the vendor's initial queue. `resolution_log.csv` contains later outcomes and must not be treated as model inputs. Use shadow mode and track transfers before switching routing.
-3. Keep the folder private under the operations policy. The local app starts with `python app.py`; it requires no paid API key.
+3. Do not add the raw source pack to Git or the Vercel bundle. This submission's predictions and trained model are public at the account owner's request despite the policy conflict.
 
 ## Honest hours spent. One number.
 
@@ -59,4 +59,4 @@ Not provided. The supplied operations policy says not to publish operational dat
 
 ## Github Repo Link (Public)
 
-Not provided. Public upload would conflict with the policy included in this assessment pack. No Git metadata or public remote was present in the supplied project folder.
+Pending CLI push. This public-sharing choice conflicts with the included operations policy; raw input files are excluded from Git, while `predictions.csv` and `model.joblib` are included as requested.
