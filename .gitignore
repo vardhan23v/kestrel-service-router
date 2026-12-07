@@ -14,3 +14,5 @@ tests/__pycache__/
 *-ops-policy.pdf
 *-email-thread.txt
 *-README.txt
+.vercel
+.env*
