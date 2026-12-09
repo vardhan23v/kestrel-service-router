@@ -763,7 +763,7 @@
 
     setLoading(true);
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 40000);
+    const timeout = window.setTimeout(() => controller.abort(), 60000);
 
     try {
       const response = await fetch('/api/predict', {
