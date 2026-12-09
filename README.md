@@ -14,7 +14,7 @@ A local, no-API-key service-request router for Kestrel Home. An employee capture
 ## What the workspace includes
 
 - **Overview** — workspace status from the live health endpoint, the routing workflow, the seven supported teams, and the operating principles.
-- **Route a request** — intake for channel, product family, warranty status, and issue text; a suggestion panel with the rationale, matched signals, competing topics, review cue, and decision margin.
+- **Route a request** — intake for channel, product family, warranty status, and issue text; neutral defaults, inline validation on every field, and a suggestion panel with the rationale, matched signals, competing topics, review cue, and decision margin.
 - **Routing insights** — the explanation vocabulary, the two review conditions, how to read a result, and an explicit evidence boundary.
 - **Model health** — live API/model availability, a single synthetic prediction probe with observed round-trip time, and the endpoints in use.
 - **Documentation** — the API contract, local workflow, deployment commands, data handling, and limitations.
@@ -85,8 +85,11 @@ Browser verification performed during the redesign:
 
 - Render, navigation, and document titles for all five views at 1440×900 and 390×844.
 - Successful prediction against the bundled model, plus the empty, loading, 400, 500, 503, health-warning, and health-unreachable states.
-- Form values preserved on failure; duplicate submissions blocked; focus moved to the invalid field.
+- Form values preserved on failure; duplicate submissions blocked; focus moved to the first invalid field.
+- Validation order across the three selects and the issue text, with errors cleared as each field is corrected.
 - Mobile drawer open/close via button, scrim, Escape, and link navigation; `inert` background while open.
+- After a mobile submission, the result panel scrolls into view and its heading takes focus; the selected route view warms the endpoint so a serverless cold start does not meet the first real submit.
+- Clipboard copy verified with browser clipboard permission; the fallback is announced when permission is denied.
 - No horizontal overflow at 1440, 1280, 1024, 768, 390, or 320 px.
 - No unexpected console or network errors (the intentional 500 test is the only logged failure).
 - axe-core scan of all five views at desktop and mobile: **0 violations**. Keyboard walk: every focused control had a visible outline.
@@ -103,7 +106,7 @@ vercel deploy          # preview
 vercel deploy --prod   # production
 ```
 
-`vercel.json` includes `model.joblib` in the serverless bundle and keeps the existing security headers and CSP. `.vercelignore` excludes the original input pack, detailed evaluation material, and local work files. The public deployment is a demo without authentication or rate limiting.
+`vercel.json` includes `model.joblib` in the serverless bundle, allows up to 60 seconds for a cold inference, and keeps the existing security headers and CSP. `.vercelignore` excludes the original input pack, evaluation material, and local work files. Deployment protection is disabled so preview and production deployment URLs open without a Vercel login — treat every deployment URL as public. The deployment is a demo without authentication or rate limiting.
 
 After deployment, verify:
 
@@ -126,6 +129,7 @@ The workspace asks operators not to enter personal information, does not log req
 - The decision margin is a ranking signal, not a calibrated confidence score or error probability.
 - Evaluation measures historical label agreement, not real-world misroute reduction. See [the memo](memo-to-ritu.md) and the internal evaluation notes.
 - The demo has no authentication, access control, rate limiting, or production privacy guarantees.
+- The first inference after an idle period can still hit a serverless cold start. The route view sends one fixed, non-customer warm-up request while the operator fills the form, and the client waits up to 60 seconds; warm predictions complete in under a second.
 - `model.joblib` is a trusted pickle artifact. Load only the bundle produced by this project's `train_model.py`.
 
 Submission artifacts (`predictions.csv`, `model.joblib`) remain in the repository root. Design decisions are in [docs/design.md](docs/design.md); the API contract is in [docs/api-contract.md](docs/api-contract.md).

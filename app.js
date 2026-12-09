@@ -88,11 +88,34 @@
       checkHealth();
     }
 
+    if (name === 'route') warmPrediction();
+
     if (focus) {
       const heading = activeView().querySelector('h1');
       if (heading) heading.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
+  }
+
+  // Serverless inference pays a cold-start cost on its first call. Warm the
+  // endpoint with the fixed, non-customer sample while the operator fills the
+  // form, so the real submission is not the one waiting on a cold container.
+  let predictWarmed = false;
+  function warmPrediction() {
+    if (predictWarmed) return;
+    predictWarmed = true;
+    fetch('/api/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        channel: 'chat',
+        product_family: 'Water Purifier',
+        warranty_status: 'in_warranty',
+        request_text: 'Water purifier showing error code E3',
+      }),
+    })
+      .then((response) => response.text())
+      .catch(() => {});
   }
 
   function openNav() {
@@ -473,21 +496,66 @@
     characterCount.classList.toggle('is-near', length >= 1900);
   }
 
-  function clearFieldError() {
-    if (!messageInput || !messageError) return;
-    messageError.hidden = true;
-    messageError.textContent = '';
-    messageInput.closest('.field')?.classList.remove('invalid');
-    messageInput.removeAttribute('aria-invalid');
+  const fieldChecks = {
+    channel: {
+      input: $('#channel'),
+      error: $('#channel-error'),
+      message: 'Select the channel this request arrived through.',
+    },
+    product: {
+      input: $('#product'),
+      error: $('#product-error'),
+      message: 'Select the product family named in the request.',
+    },
+    warranty: {
+      input: $('#warranty'),
+      error: $('#warranty-error'),
+      message: 'Confirm the warranty status, or choose “Not confirmed”.',
+    },
+    message: {
+      input: messageInput,
+      error: messageError,
+      message: 'Add a short description of the customer’s issue before routing.',
+    },
+  };
+
+  function clearFieldError(key) {
+    const field = fieldChecks[key];
+    if (!field || !field.input || !field.error) return;
+    field.error.hidden = true;
+    field.error.textContent = '';
+    field.input.closest('.field')?.classList.remove('invalid');
+    field.input.removeAttribute('aria-invalid');
   }
 
-  function showFieldError(text) {
-    if (!messageInput || !messageError) return;
-    messageError.textContent = text;
-    messageError.hidden = false;
-    messageInput.closest('.field')?.classList.add('invalid');
-    messageInput.setAttribute('aria-invalid', 'true');
-    messageInput.focus();
+  function markFieldInvalid(key, text) {
+    const field = fieldChecks[key];
+    if (!field || !field.input || !field.error) return;
+    field.error.textContent = text || field.message;
+    field.error.hidden = false;
+    field.input.closest('.field')?.classList.add('invalid');
+    field.input.setAttribute('aria-invalid', 'true');
+  }
+
+  function validateRequest(text) {
+    const invalid = [];
+
+    if (!fieldChecks.channel.input?.value) invalid.push(['channel']);
+    if (!fieldChecks.product.input?.value) invalid.push(['product']);
+    if (!fieldChecks.warranty.input?.value) invalid.push(['warranty']);
+
+    if (!text) {
+      invalid.push(['message', 'Add a short description of the customer’s issue before routing.']);
+    } else if (text.length > 2000) {
+      invalid.push(['message', 'Shorten the issue description to 2,000 characters or fewer.']);
+    }
+
+    invalid.forEach(([key, text]) => markFieldInvalid(key, text));
+    if (invalid.length) {
+      fieldChecks[invalid[0][0]].input?.focus();
+      return false;
+    }
+    return true;
   }
 
   function setLoading(loading) {
@@ -526,6 +594,17 @@
     resultContent.innerHTML = emptyResultMarkup;
     announce('Result cleared.');
     if (focusMessage && messageInput) messageInput.focus();
+  }
+
+  function revealResult() {
+    if (!resultCard) return;
+    if (!window.matchMedia('(max-width: 980px)').matches) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+
+    const heading = $('#result-title');
+    if (heading) heading.focus({ preventScroll: true });
   }
 
   function reviewCopy(review) {
@@ -672,6 +751,7 @@
     });
 
     announce(`Suggestion ready: ${team}. ${review ? 'Employee review recommended.' : 'No review cue was raised.'}`);
+    revealResult();
   }
 
   function displayError(text, status) {
@@ -707,11 +787,18 @@
     resultContent.querySelector('[data-retry]')?.addEventListener('click', () => form?.requestSubmit());
 
     announce(`Request failed. ${text}`);
+    revealResult();
   }
 
   messageInput?.addEventListener('input', () => {
     updateCounter();
-    if (messageInput.value.trim()) clearFieldError();
+    if (messageInput.value.trim()) clearFieldError('message');
+  });
+
+  Object.entries(fieldChecks).forEach(([key, field]) => {
+    field.input?.addEventListener('change', () => {
+      if (field.input.value) clearFieldError(key);
+    });
   });
 
   $('#load-example')?.addEventListener('click', () => {
@@ -731,7 +818,7 @@
     if (messageInput) {
       messageInput.value = values.text;
       updateCounter();
-      clearFieldError();
+      Object.keys(fieldChecks).forEach(clearFieldError);
       messageInput.focus();
       messageInput.setSelectionRange(values.text.length, values.text.length);
     }
@@ -744,15 +831,8 @@
     if (submitting) return;
 
     const text = messageInput ? messageInput.value.trim() : '';
-    if (!text) {
-      showFieldError('Add a short description of the customer’s issue before routing.');
-      return;
-    }
-    if (text.length > 2000) {
-      showFieldError('Shorten the issue description to 2,000 characters or fewer.');
-      return;
-    }
-    clearFieldError();
+    if (!validateRequest(text)) return;
+    Object.keys(fieldChecks).forEach(clearFieldError);
 
     const payload = {
       channel: $('#channel')?.value || 'unknown',

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/predict.py": {
-      "maxDuration": 30,
+      "maxDuration": 60,
       "includeFiles": "model.joblib",
       "excludeFiles": "{tests/**,work/**,evidence/**,**/*-train.csv,**/*-test_unlabelled.csv,**/*-resolution_log.csv,**/*-teams.csv,**/*-sample_submission.csv,**/*-ops-policy.pdf,**/*-email-thread.txt,**/*-README.txt}"
     }

@@ -271,7 +271,8 @@
                   <div class="field">
                     <label for="channel">Service channel <span class="req">Required</span></label>
                     <div class="select-wrap">
-                      <select id="channel" name="channel" required>
+                      <select id="channel" name="channel" required aria-describedby="channel-help channel-error">
+                        <option value="" disabled selected>Select channel…</option>
                         <option value="chat">Chat</option>
                         <option value="whatsapp">WhatsApp</option>
                         <option value="ivr">IVR</option>
@@ -279,13 +280,15 @@
                       </select>
                       <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </div>
-                    <p class="field-help">Where the request entered the service desk.</p>
+                    <p class="field-help" id="channel-help">Where the request entered the service desk.</p>
+                    <p class="field-error" id="channel-error" hidden></p>
                   </div>
 
                   <div class="field">
                     <label for="product">Product family <span class="req">Required</span></label>
                     <div class="select-wrap">
-                      <select id="product" name="product_family" required>
+                      <select id="product" name="product_family" required aria-describedby="product-help product-error">
+                        <option value="" disabled selected>Select product family…</option>
                         <option value="Water Purifier">Water purifier</option>
                         <option value="Air Fryer">Air fryer</option>
                         <option value="Mixer Grinder">Mixer grinder</option>
@@ -296,13 +299,15 @@
                       </select>
                       <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </div>
-                    <p class="field-help">The appliance family named in the request.</p>
+                    <p class="field-help" id="product-help">The appliance family named in the request.</p>
+                    <p class="field-error" id="product-error" hidden></p>
                   </div>
 
                   <div class="field field-wide">
                     <label for="warranty">Warranty status <span class="req">Required</span></label>
                     <div class="select-wrap">
-                      <select id="warranty" name="warranty_status" required>
+                      <select id="warranty" name="warranty_status" required aria-describedby="warranty-help warranty-error">
+                        <option value="" disabled selected>Select warranty status…</option>
                         <option value="in_warranty">Within standard warranty</option>
                         <option value="shield">Kestrel Shield plan</option>
                         <option value="out_of_warranty">Outside warranty</option>
@@ -310,7 +315,8 @@
                       </select>
                       <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </div>
-                    <p class="field-help">Choose “Not confirmed” if the customer’s coverage has not been checked.</p>
+                    <p class="field-help" id="warranty-help">Choose “Not confirmed” if the customer’s coverage has not been checked.</p>
+                    <p class="field-error" id="warranty-error" hidden></p>
                   </div>
                 </div>
 
@@ -340,7 +346,7 @@
                 <div class="panel-head result-head">
                   <div>
                     <p class="eyebrow">Routing suggestion</p>
-                    <h2 id="result-title">Result</h2>
+                    <h2 id="result-title" tabindex="-1">Result</h2>
                   </div>
                   <span class="state-pill" id="result-state" data-state="ready">Ready</span>
                 </div>

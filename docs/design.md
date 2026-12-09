@@ -85,9 +85,9 @@ Every text/background pairing used in shipped views was checked with axe-core; a
 ## Component behaviour
 
 - **Navigation** uses `aria-current="page"`, hash routes, and moves focus to the new page heading. The mobile drawer sets `inert` on the main region while open, closes on Escape or scrim click, and returns focus to the menu button.
-- **Intake form** uses native selects and textarea, explicit labels, required notes, helper text, a live character counter, and an inline error tied through `aria-describedby`. Loading disables the button and prevents duplicate submissions; form values survive every error.
-- **Result panel** states: empty, working skeleton, review, clear, and error. Request text never enters `innerHTML`. The decision margin is labelled as a ranking gap and is never presented as a probability.
-- **Health** distinguishes API reachability from model availability, because `/api/health` reports `model_loaded` locally and `model_present` on Vercel. The synthetic probe is a fixed, non-customer example and reports the observed HTTP status and client round-trip time.
+- **Intake form** uses native selects and textarea with no assumed product or coverage value, explicit labels, required notes, helper text, a live character counter, and inline errors tied through `aria-describedby`. Validation runs in DOM order and moves focus to the first invalid field; errors clear as each field is corrected. Loading disables the button and prevents duplicate submissions; form values survive every error.
+- **Result panel** states: empty, working skeleton, review, clear, and error. Request text never enters `innerHTML`. The decision margin is labelled as a ranking gap and is never presented as a probability. Below 980px a completed result scrolls into view beneath the sticky bar and its heading takes focus, so the answer is not left below the fold.
+- **Health** distinguishes API reachability from model availability, because `/api/health` reports `model_loaded` locally and `model_present` on Vercel. The synthetic probe is a fixed, non-customer example and reports the observed HTTP status and client round-trip time. Opening the route view also sends that fixed example once as a silent warm-up, so a serverless cold start is paid before the operator's real submission.
 - **Copy summary** copies a plain-text routing note; clipboard failure is announced rather than silently ignored.
 
 ## Responsive behaviour
