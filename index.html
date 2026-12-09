@@ -3,107 +3,712 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f4f7">
-  <meta name="description" content="A service desk workspace for routing Kestrel Home service requests with clear review guidance.">
-  <title>Service intake | Kestrel Home</title>
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Kestrel Home service intelligence — route inbound service requests to the right team with an inspectable rationale and a human review cue.">
+  <title>Kestrel Home · Service intelligence</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Application">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">K</span>
-        <span class="brand-copy"><strong>Kestrel</strong><small>HOME SERVICE DESK</small></span>
-      </a>
-      <div class="sidebar-label">WORKSPACE</div>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a class="nav-item active" href="/" aria-current="page"><span class="nav-icon" aria-hidden="true">↗</span>Service intake</a>
-        <span class="nav-item disabled" aria-disabled="true"><span class="nav-icon" aria-hidden="true">▤</span>Routing guide</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16V5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="m2 12 5 5L17 7"/><path d="m12 17 10-10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01"/><path d="M7 17.5h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-head">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img" focusable="false">
+              <rect width="32" height="32" rx="8" fill="currentColor"/>
+              <path d="M10 8v16M10 16l8.5-8M10 16l9.5 8" fill="none" stroke="#f7f4ed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Kestrel Home</strong>
+            <small>Service intelligence</small>
+          </span>
+        </a>
+        <button class="icon-btn nav-close" id="nav-close" type="button" aria-label="Close navigation">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <div class="workspace-switch">
+        <span class="ws-avatar" aria-hidden="true">KH</span>
+        <span class="ws-copy"><strong>Service Operations</strong><small>Assessment workspace</small></span>
+        <svg class="icon ws-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main">
+        <div class="nav-group">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-link" href="#overview" data-route="overview">
+            <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Overview</span>
+          </a>
+          <a class="nav-link" href="#route" data-route="route">
+            <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span>Route a request</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Intelligence</p>
+          <a class="nav-link" href="#insights" data-route="insights">
+            <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Routing insights</span>
+          </a>
+          <a class="nav-link" href="#health" data-route="health">
+            <svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>Model health</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Resources</p>
+          <a class="nav-link" href="#docs" data-route="docs">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Documentation</span>
+          </a>
+        </div>
       </nav>
-      <div class="sidebar-foot"><span class="status-dot model-status-dot" aria-hidden="true"></span><span><strong>Routing model</strong><small id="model-status-text">Checking availability…</small></span></div>
+
+      <div class="sidebar-foot">
+        <div class="status-inline" data-health-summary>
+          <span class="status-dot" data-health-dot data-state="loading" aria-hidden="true"></span>
+          <span class="status-inline-copy"><strong data-health-summary-title>Checking model…</strong><small>Local inference · no external AI</small></span>
+        </div>
+        <p class="sidebar-note">Prototype for assessment use. Suggestions require employee review.</p>
+      </div>
     </aside>
 
-    <main class="main-area">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="main">
       <header class="topbar">
-        <div class="breadcrumbs"><span>Operations</span><span class="crumb-separator" aria-hidden="true">/</span><strong>Service intake</strong></div>
-        <div class="topbar-right"><span class="environment"><span class="status-dot" aria-hidden="true"></span>Demo workspace</span><span class="avatar" aria-label="Service desk">SD</span></div>
+        <div class="topbar-left">
+          <button class="icon-btn nav-toggle" id="nav-open" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <span>Operations</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <strong id="crumb-current">Overview</strong>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <span class="env-pill"><span class="env-dot" aria-hidden="true"></span>Assessment demo</span>
+          <span class="health-chip" data-health-chip data-state="loading">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-health-chip-text>Checking model</span>
+          </span>
+          <div class="user">
+            <span class="avatar" aria-hidden="true">SD</span>
+            <span class="user-copy"><strong>Service desk</strong><small>Demo workspace</small></span>
+          </div>
+        </div>
       </header>
 
-      <div class="workspace">
-        <section class="page-heading" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">REQUEST ROUTING <span class="eyebrow-rule" aria-hidden="true"></span> 01 / INTAKE</p>
-            <h1 id="page-title">Service request intake</h1>
-            <p class="page-subtitle">Capture the issue, get a suggested team, and review the signals before dispatch.</p>
-          </div>
-          <div class="model-pill"><span class="status-dot model-status-dot" aria-hidden="true"></span><span><strong id="model-status-title">Local routing model</strong><small id="model-status-subtitle">Checking availability…</small></span></div>
-        </section>
+      <main id="main" tabindex="-1">
+        <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
 
-        <div class="content-grid">
-          <section class="panel form-panel" aria-labelledby="request-title">
-            <div class="panel-heading">
-              <div class="step-number" aria-hidden="true">01</div>
-              <div><p class="section-kicker">NEW REQUEST</p><h2 id="request-title">Request details</h2></div>
+        <!-- ── Overview ─────────────────────────────────────────────── -->
+        <section class="view" id="view-overview" data-view="overview" aria-labelledby="overview-title">
+          <div class="page-intro">
+            <div class="intro-copy">
+              <p class="eyebrow">Service intelligence <span class="eyebrow-rule" aria-hidden="true"></span> Kestrel Home</p>
+              <h1 class="display" id="overview-title" tabindex="-1">Route every request<br>to the desk that resolves it.</h1>
+              <p class="lede">Kestrel Home reads the issue, product, channel and coverage details, then suggests a service team with a short, inspectable rationale — leaving the dispatch decision with your people.</p>
+              <div class="intro-actions">
+                <a class="btn btn-primary" href="#route">Route a request <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a class="btn btn-secondary" href="#health">Check model health</a>
+              </div>
+              <ul class="assurance">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Local model inference</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No external AI service</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Human review before dispatch</li>
+              </ul>
             </div>
-            <form id="request-form" novalidate>
-              <div class="field-row">
-                <div class="field">
-                  <label for="channel">Contact channel <span class="required">Required</span></label>
-                  <select id="channel" name="channel" required>
-                    <option value="chat">Chat</option><option value="whatsapp">WhatsApp</option><option value="ivr">IVR</option><option value="email">Email</option>
-                  </select>
+
+            <aside class="status-card" aria-labelledby="status-card-title">
+              <div class="card-head">
+                <h2 class="label" id="status-card-title">Workspace status</h2>
+                <span class="live-badge" data-status-badge data-state="loading">Checking</span>
+              </div>
+              <div class="status-hero">
+                <span class="status-orb" data-status-orb data-state="loading" aria-hidden="true">
+                  <svg class="icon"><use href="#i-activity"/></svg>
+                </span>
+                <div>
+                  <strong data-status-title>Checking routing model</strong>
+                  <p data-status-subtitle>Reading <code>/api/health</code>…</p>
                 </div>
-                <div class="field">
-                  <label for="product">Product family <span class="required">Required</span></label>
-                  <select id="product" name="product_family" required>
-                    <option value="Water Purifier">Water purifier</option><option value="Air Fryer">Air fryer</option><option value="Mixer Grinder">Mixer grinder</option><option value="Induction Cooktop">Induction cooktop</option><option value="Room Heater">Room heater</option><option value="Ceiling Fan">Ceiling fan</option><option value="Robot Vacuum">Robot vacuum</option>
-                  </select>
-                </div>
               </div>
-              <div class="field">
-                <label for="warranty">Coverage status <span class="required">Required</span></label>
-                <select id="warranty" name="warranty_status" required>
-                  <option value="in_warranty">Within standard warranty</option><option value="shield">Kestrel Shield plan</option><option value="out_of_warranty">Outside warranty</option><option value="unknown">Not confirmed</option>
-                </select>
-                <p class="field-help">Choose “Not confirmed” if the customer’s coverage has not been checked.</p>
-              </div>
-              <div class="field message-field">
-                <div class="label-line"><label for="message">Customer’s issue <span class="required">Required</span></label><span class="character-count" id="character-count">0 / 2,000</span></div>
-                <textarea id="message" name="request_text" maxlength="2000" rows="6" placeholder="Describe the problem in the customer’s own words…" aria-describedby="message-help message-error" required></textarea>
-                <p id="message-help" class="field-help">Include the symptom or error code when available. Don’t enter names, phone numbers, or other personal details.</p>
-                <p id="message-error" class="field-error" hidden></p>
-              </div>
-              <div class="form-footer">
-                <p class="privacy-note"><span aria-hidden="true">◇</span> Request text is used to make this suggestion.</p>
-                <button id="submit" class="primary-button" type="submit"><span>Suggest a team</span><span class="button-arrow" aria-hidden="true">→</span></button>
-              </div>
-            </form>
+              <dl class="status-list">
+                <div><dt>Inference</dt><dd>Server-side · joblib</dd></div>
+                <div><dt>External AI APIs</dt><dd>None</dd></div>
+                <div><dt>Review cue</dt><dd>Margin + topic conflict</dd></div>
+                <div><dt>Last checked</dt><dd class="num" data-status-checked>—</dd></div>
+              </dl>
+              <a class="text-link" href="#health">Open model health <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </aside>
+          </div>
+
+          <section class="band" aria-labelledby="workflow-title">
+            <div class="band-head">
+              <p class="eyebrow">Workflow</p>
+              <h2 id="workflow-title">One request, three deliberate steps.</h2>
+            </div>
+            <ol class="steps">
+              <li class="step">
+                <span class="step-index" aria-hidden="true">01</span>
+                <h3>Capture the request</h3>
+                <p>Record the channel, product family, coverage status and the customer’s own description. No names, phone numbers or account identifiers.</p>
+              </li>
+              <li class="step">
+                <span class="step-index" aria-hidden="true">02</span>
+                <h3>Score the request</h3>
+                <p>A local scikit-learn model compares the request with historical routing patterns. Everything runs on the server; no external AI API is called.</p>
+              </li>
+              <li class="step">
+                <span class="step-index" aria-hidden="true">03</span>
+                <h3>Review before dispatch</h3>
+                <p>The result pairs a suggested team with the signals behind it. Close decisions and competing topics are flagged for an employee to check.</p>
+              </li>
+            </ol>
           </section>
 
-          <aside class="result-column" aria-label="Routing result and guidance">
-            <section id="result-card" class="panel result-panel" aria-labelledby="result-title" aria-live="polite" aria-busy="false">
-              <div class="result-topline"><span class="section-kicker">ROUTING SUGGESTION</span><span id="result-state" class="result-state">READY</span></div>
-              <div id="result-content" class="result-content">
-                <div class="empty-illustration" aria-hidden="true"><span class="route-node node-one"></span><span class="route-line"></span><span class="route-node node-two"></span><span class="route-line"></span><span class="route-node node-three"></span></div>
-                <h2 id="result-title">Your suggestion will appear here</h2>
-                <p class="result-copy">Add the request details and select <strong>Suggest a team</strong>. The result includes a short explanation and a review cue.</p>
-                <div class="result-divider"></div>
-                <div class="result-meta"><span class="meta-icon" aria-hidden="true">i</span><p>Suggestions support the service desk. Check the request before dispatch.</p></div>
+          <div class="split">
+            <section class="panel teams-panel" aria-labelledby="teams-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Routing set</p>
+                  <h2 id="teams-title">Teams in the router</h2>
+                </div>
+                <span class="count-tag">7 teams</span>
               </div>
+              <ul class="team-list">
+                <li><span class="team-name">Installations</span><span class="team-scope">New-product installation, demonstrations and visit scheduling.</span></li>
+                <li><span class="team-name">Repairs</span><span class="team-scope">Faults, breakdowns, error codes, noise, leaks and technician fixes.</span></li>
+                <li><span class="team-name">Consumables</span><span class="team-scope">Filters, candles, membranes, jars, brushes, blades and spare kits.</span></li>
+                <li><span class="team-name">Billing</span><span class="team-scope">Invoices, GST, double charges, refunds, EMI and coupons.</span></li>
+                <li><span class="team-name">Returns &amp; Replacement</span><span class="team-scope">Damaged or wrong deliveries, returns and exchanges.</span></li>
+                <li><span class="team-name">Warranty Claims</span><span class="team-scope">Warranty or Shield coverage, registration and claim status.</span></li>
+                <li><span class="team-name">Product Advice</span><span class="team-scope">Product use, setup questions and advice where no fault is reported.</span></li>
+              </ul>
             </section>
 
-            <section class="guidance-card" aria-labelledby="guidance-title">
-              <div class="guidance-icon" aria-hidden="true">↳</div>
-              <div><h2 id="guidance-title">Before you dispatch</h2><p>Review mixed issues, unclear product details, and requests with low confidence. The model’s suggestion is not a final service decision.</p></div>
+            <aside class="stack" aria-label="Operating principles">
+              <section class="panel principle-panel" aria-labelledby="principles-title">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Operating principles</p>
+                    <h2 id="principles-title">Built for a human decision</h2>
+                  </div>
+                </div>
+                <dl class="principle-list">
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Human decision</dt><dd>A suggestion is not a dispatch approval. An employee confirms the team before anything is sent.</dd></div>
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>No probability theatre</dt><dd>The decision margin is the gap between ranking scores, not a calibrated confidence percentage.</dd></div>
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Data minimisation</dt><dd>The intake asks for no customer identifiers, and request bodies are not written to service logs.</dd></div>
+                </dl>
+              </section>
+              <section class="callout" aria-labelledby="boundary-title">
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                <div>
+                  <h2 id="boundary-title">Public demo boundary</h2>
+                  <p>This workspace demonstrates routing behaviour on synthetic examples. It publishes no customer records, request volumes or live accuracy figures.</p>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ── Route a request ──────────────────────────────────────── -->
+        <section class="view" id="view-route" data-view="route" aria-labelledby="route-title" hidden>
+          <div class="view-head">
+            <div class="view-head-copy">
+              <p class="eyebrow">Request routing <span class="eyebrow-rule" aria-hidden="true"></span> 01 / Intake</p>
+              <h1 id="route-title" tabindex="-1">Service request intake</h1>
+              <p class="lede">Capture the issue, review the suggested team, and check the signals before dispatch.</p>
+            </div>
+            <div class="view-head-meta">
+              <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Human review required</span>
+            </div>
+          </div>
+
+          <div class="route-grid">
+            <section class="panel form-panel" aria-labelledby="request-title">
+              <div class="panel-head form-head">
+                <div>
+                  <p class="eyebrow">New request</p>
+                  <h2 id="request-title">Request details</h2>
+                </div>
+                <button class="link-btn" id="load-example" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Load example
+                </button>
+              </div>
+
+              <form id="request-form" novalidate>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="channel">Service channel <span class="req">Required</span></label>
+                    <div class="select-wrap">
+                      <select id="channel" name="channel" required>
+                        <option value="chat">Chat</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="ivr">IVR</option>
+                        <option value="email">Email</option>
+                      </select>
+                      <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    </div>
+                    <p class="field-help">Where the request entered the service desk.</p>
+                  </div>
+
+                  <div class="field">
+                    <label for="product">Product family <span class="req">Required</span></label>
+                    <div class="select-wrap">
+                      <select id="product" name="product_family" required>
+                        <option value="Water Purifier">Water purifier</option>
+                        <option value="Air Fryer">Air fryer</option>
+                        <option value="Mixer Grinder">Mixer grinder</option>
+                        <option value="Induction Cooktop">Induction cooktop</option>
+                        <option value="Room Heater">Room heater</option>
+                        <option value="Ceiling Fan">Ceiling fan</option>
+                        <option value="Robot Vacuum">Robot vacuum</option>
+                      </select>
+                      <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    </div>
+                    <p class="field-help">The appliance family named in the request.</p>
+                  </div>
+
+                  <div class="field field-wide">
+                    <label for="warranty">Warranty status <span class="req">Required</span></label>
+                    <div class="select-wrap">
+                      <select id="warranty" name="warranty_status" required>
+                        <option value="in_warranty">Within standard warranty</option>
+                        <option value="shield">Kestrel Shield plan</option>
+                        <option value="out_of_warranty">Outside warranty</option>
+                        <option value="unknown">Not confirmed</option>
+                      </select>
+                      <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    </div>
+                    <p class="field-help">Choose “Not confirmed” if the customer’s coverage has not been checked.</p>
+                  </div>
+                </div>
+
+                <div class="field message-field">
+                  <div class="label-row">
+                    <label for="message">Customer issue <span class="req">Required</span></label>
+                    <span class="counter" id="character-count">0 / 2,000</span>
+                  </div>
+                  <textarea id="message" name="request_text" maxlength="2000" rows="7" required spellcheck="true" placeholder="Describe the problem in the customer’s own words…" aria-describedby="message-help message-error"></textarea>
+                  <p class="field-help" id="message-help">Include the symptom, error code or part name where known. Do not enter names, phone numbers or account IDs.</p>
+                  <p class="field-error" id="message-error" hidden></p>
+                </div>
+
+                <div class="form-actions">
+                  <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Request text is used only to produce this suggestion.</p>
+                  <button class="btn btn-primary submit-btn" id="submit" type="submit">
+                    <span class="btn-label">Suggest a team</span>
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <svg class="icon btn-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                  </button>
+                </div>
+              </form>
             </section>
-            <p class="disclaimer">Prototype for assessment use · Do not enter customer personal information.</p>
-          </aside>
-        </div>
-        <footer class="page-footer"><span>KESTREL HOME <span aria-hidden="true">·</span> SERVICE OPERATIONS</span><span>Model output requires employee review</span></footer>
-      </div>
-    </main>
+
+            <aside class="route-side" aria-label="Routing result and guidance">
+              <section class="panel result-panel" id="result-card" aria-labelledby="result-title" aria-busy="false">
+                <div class="panel-head result-head">
+                  <div>
+                    <p class="eyebrow">Routing suggestion</p>
+                    <h2 id="result-title">Result</h2>
+                  </div>
+                  <span class="state-pill" id="result-state" data-state="ready">Ready</span>
+                </div>
+                <div class="result-content" id="result-content">
+                  <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-route"/></svg></span>
+                    <h3>Nothing to review yet</h3>
+                    <p>Add the request details and select <strong>Suggest a team</strong>. The result appears here with the reasoning and review cue.</p>
+                    <ul class="empty-list">
+                      <li>Suggested team and scope</li>
+                      <li>Why the model chose it</li>
+                      <li>Review cue and decision margin</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel guidance-panel" aria-labelledby="guidance-title">
+                <div class="guidance-head">
+                  <span class="guidance-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+                  <h2 id="guidance-title">Before you dispatch</h2>
+                </div>
+                <ul class="check-list">
+                  <li>Confirm the primary issue with the customer.</li>
+                  <li>Check the suggested team against the issue and product.</li>
+                  <li>Review any competing topic or close decision by hand.</li>
+                </ul>
+                <p class="guidance-note">The suggestion supports the service desk. It is not a final service decision.</p>
+              </section>
+
+              <p class="fine-print">Prototype for assessment use · Do not enter customer personal information.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ── Routing insights ─────────────────────────────────────── -->
+        <section class="view" id="view-insights" data-view="insights" aria-labelledby="insights-title" hidden>
+          <div class="view-head">
+            <div class="view-head-copy">
+              <p class="eyebrow">Model behaviour <span class="eyebrow-rule" aria-hidden="true"></span> 02 / Explainability</p>
+              <h1 id="insights-title" tabindex="-1">Routing insights</h1>
+              <p class="lede">What the router looks at, how it explains itself, and where its evidence stops.</p>
+            </div>
+          </div>
+
+          <section class="panel" aria-labelledby="signals-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Explanation layer</p>
+                <h2 id="signals-title">Signals behind the written rationale</h2>
+              </div>
+              <span class="count-tag">Keyword cues</span>
+            </div>
+            <p class="panel-lede">These keyword families feed the written explanation, not the whole classifier. The model also weighs channel, product family, warranty status and the full word and character profile of the request.</p>
+            <div class="signal-grid">
+              <article class="signal-card">
+                <h3>Repairs</h3>
+                <div class="chip-row"><span class="chip">error code</span><span class="chip">not working</span><span class="chip">leaking</span><span class="chip">loud noise</span><span class="chip">burnt smell</span><span class="chip">tripping</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Consumables</h3>
+                <div class="chip-row"><span class="chip">filter</span><span class="chip">membrane</span><span class="chip">candle</span><span class="chip">spare blade</span><span class="chip">brush roll</span><span class="chip">AMC kit</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Installations</h3>
+                <div class="chip-row"><span class="chip">install</span><span class="chip">demo</span><span class="chip">wall mount</span><span class="chip">technician visit</span><span class="chip">installation slot</span><span class="chip">reschedule</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Billing</h3>
+                <div class="chip-row"><span class="chip">invoice</span><span class="chip">GST</span><span class="chip">refund</span><span class="chip">double charge</span><span class="chip">EMI conversion</span><span class="chip">coupon</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Returns &amp; Replacement</h3>
+                <div class="chip-row"><span class="chip">damaged</span><span class="chip">wrong model</span><span class="chip">return</span><span class="chip">exchange</span><span class="chip">box was open</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Warranty Claims</h3>
+                <div class="chip-row"><span class="chip">warranty</span><span class="chip">Shield plan</span><span class="chip">claim status</span><span class="chip">coverage</span><span class="chip">warranty card</span></div>
+              </article>
+              <article class="signal-card">
+                <h3>Product Advice</h3>
+                <div class="chip-row"><span class="chip">how to clean</span><span class="chip">best settings</span><span class="chip">recipe</span><span class="chip">difference between</span><span class="chip">how to use</span></div>
+              </article>
+            </div>
+          </section>
+
+          <div class="split split-even">
+            <section class="panel" aria-labelledby="review-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Review policy</p>
+                  <h2 id="review-title">When a review is recommended</h2>
+                </div>
+              </div>
+              <ol class="policy-list">
+                <li><span class="policy-index" aria-hidden="true">A</span><div><strong>The decision margin is close.</strong><p>If the gap between the top two ranking scores falls below the model’s stored review threshold, the result carries a review cue.</p></div></li>
+                <li><span class="policy-index" aria-hidden="true">B</span><div><strong>The text points to more than one team.</strong><p>If the request mentions signal families that belong to other queues, the explanation names the competing topics and flags the result.</p></div></li>
+              </ol>
+              <p class="panel-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>A review cue is a prompt to look closer — it is not a prediction that the suggestion is wrong.</p>
+            </section>
+
+            <section class="panel" aria-labelledby="reading-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Reading a result</p>
+                  <h2 id="reading-title">Three distinct pieces of evidence</h2>
+                </div>
+              </div>
+              <dl class="read-list">
+                <div><dt>Suggested team</dt><dd>The highest-ranked service queue for the submitted request fields.</dd></div>
+                <div><dt>Matched signals</dt><dd>Exact phrases from the submitted text that appear in the explanation vocabulary.</dd></div>
+                <div><dt>Competing topics</dt><dd>Other signal families found in the text. These do not override the suggestion; they ask for a human check.</dd></div>
+              </dl>
+            </section>
+          </div>
+
+          <section class="panel evidence-panel" aria-labelledby="evidence-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Evidence boundary</p>
+                <h2 id="evidence-title">What the numbers can and cannot tell you</h2>
+              </div>
+              <span class="count-tag count-tag-warn">No live analytics</span>
+            </div>
+            <div class="table-wrap">
+              <table class="evidence-table">
+                <thead><tr><th scope="col">Output</th><th scope="col">What it measures</th><th scope="col">What it does not mean</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Suggested team</th><td data-label="What it measures">Agreement with the historical queue label.</td><td data-label="What it does not mean">Proof that the dispatch was correct or that the customer was satisfied.</td></tr>
+                  <tr><th scope="row">Decision margin</th><td data-label="What it measures">The gap between the top two ranking scores.</td><td data-label="What it does not mean">A calibrated probability, confidence percentage or error rate.</td></tr>
+                  <tr><th scope="row">Review cue</th><td data-label="What it measures">A conservative prompt for an employee check.</td><td data-label="What it does not mean">A measured likelihood that the request is misrouted.</td></tr>
+                  <tr><th scope="row">Published statistics</th><td data-label="What it measures">Nothing — this demo does not collect request volume, uptime or live accuracy.</td><td data-label="What it does not mean">An operational scorecard. The held-out evaluation is kept as an internal artefact.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="boundary-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p>The project’s held-out evaluation measures historical label agreement, not real-world misroute reduction. It is documented in the project’s internal evaluation notes and deliberately omitted from this public workspace, which exposes no customer or operational records.</p>
+            </div>
+          </section>
+        </section>
+
+        <!-- ── Model health ─────────────────────────────────────────── -->
+        <section class="view" id="view-health" data-view="health" aria-labelledby="health-title" hidden>
+          <div class="view-head">
+            <div class="view-head-copy">
+              <p class="eyebrow">Operations <span class="eyebrow-rule" aria-hidden="true"></span> 03 / Availability</p>
+              <h1 id="health-title" tabindex="-1">Model health</h1>
+              <p class="lede">Live availability for the routing API. Values come from <code>/api/health</code> and a single synthetic <code>/api/predict</code> check — nothing here is simulated.</p>
+            </div>
+            <div class="view-head-meta">
+              <button class="btn btn-secondary" id="health-refresh" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh checks
+              </button>
+            </div>
+          </div>
+
+          <section class="panel health-hero" aria-labelledby="health-state-title">
+            <span class="status-orb status-orb-lg" id="health-orb" data-state="loading" aria-hidden="true">
+              <svg class="icon"><use href="#i-activity"/></svg>
+            </span>
+            <div class="health-hero-copy">
+              <div class="health-hero-top">
+                <h2 id="health-state-title">Checking routing service</h2>
+                <span class="live-badge" id="health-badge" data-state="loading">Checking</span>
+              </div>
+              <p id="health-state-copy">Requesting <code>/api/health</code> from this deployment…</p>
+              <p class="health-checked">Last checked <span class="num" id="health-checked">—</span></p>
+            </div>
+          </section>
+
+          <div class="split split-even">
+            <section class="panel" aria-labelledby="checks-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Live checks</p>
+                  <h2 id="checks-title">Deployment status</h2>
+                </div>
+              </div>
+              <dl class="health-rows">
+                <div><dt>Health endpoint</dt><dd class="health-value" id="health-api" data-state="loading">Checking…</dd></div>
+                <div><dt>Model artifact</dt><dd class="health-value" id="health-model" data-state="loading">Checking…</dd></div>
+                <div><dt>Inference</dt><dd>Server-side Python · joblib</dd></div>
+                <div><dt>External AI dependency</dt><dd>None</dd></div>
+                <div><dt>Review threshold</dt><dd>Applied server-side from the model bundle</dd></div>
+                <div><dt>Last checked</dt><dd class="num" id="health-row-checked">—</dd></div>
+              </dl>
+              <p class="panel-note panel-note-foot"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>No uptime percentage, request volume or accuracy figure is displayed because this demo does not collect them.</p>
+            </section>
+
+            <section class="panel" aria-labelledby="sample-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Synthetic probe</p>
+                  <h2 id="sample-title">Send one test request</h2>
+                </div>
+              </div>
+              <p class="panel-lede">Posts a fixed, non-customer example to <code>/api/predict</code> and reports the round-trip time. It verifies the full inference path without submitting real request text.</p>
+              <div class="sample-request">
+                <p class="sample-label">Sample payload</p>
+                <code>Water purifier · in warranty · chat<br>“Water purifier showing error code E3”</code>
+              </div>
+              <div class="sample-actions">
+                <button class="btn btn-primary" id="run-sample" type="button"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Run synthetic check</button>
+              </div>
+              <div class="sample-result" id="sample-result" aria-live="polite">
+                <p class="sample-idle">No sample run in this session yet.</p>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel" aria-labelledby="endpoints-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Interface</p>
+                <h2 id="endpoints-title">Endpoints used by this workspace</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="endpoint-table">
+                <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="method-tag">GET</span></td><td><code>/api/health</code></td><td>Service and model availability. Responses are not cached.</td></tr>
+                  <tr><td><span class="method-tag method-post">POST</span></td><td><code>/api/predict</code></td><td>One routing suggestion from the submitted request fields.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ── Documentation ────────────────────────────────────────── -->
+        <section class="view" id="view-docs" data-view="docs" aria-labelledby="docs-title" hidden>
+          <div class="view-head">
+            <div class="view-head-copy">
+              <p class="eyebrow">Resources <span class="eyebrow-rule" aria-hidden="true"></span> 04 / Reference</p>
+              <h1 id="docs-title" tabindex="-1">Documentation</h1>
+              <p class="lede">The API contract, local workflow, data-handling boundaries and known limitations for this workspace.</p>
+            </div>
+          </div>
+
+          <div class="doc-grid">
+            <div class="doc-main">
+              <section class="panel doc-section" aria-labelledby="api-title">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">API contract</p>
+                    <h2 id="api-title">Same-origin routing API</h2>
+                  </div>
+                </div>
+                <p>The screen calls the existing Python serverless functions. No browser-side model, API key or third-party AI service is used.</p>
+
+                <h3>Request · <code>POST /api/predict</code></h3>
+                <p class="doc-copy">A JSON object with four fields. The body must be valid UTF-8 and no larger than 64 KB.</p>
+                <pre tabindex="0" aria-label="Example JSON"><code>{
+  "channel": "chat",
+  "product_family": "Water Purifier",
+  "warranty_status": "in_warranty",
+  "request_text": "Water purifier showing error code E3"
+}</code></pre>
+
+                <h3>Response · <code>200</code></h3>
+                <p class="doc-copy">Field shapes below. The summary, signals and margin are produced by the bundled model for the submitted request.</p>
+                <pre tabindex="0" aria-label="Response JSON"><code>{
+  "team": "&lt;suggested team&gt;",
+  "reasons": {
+    "summary": "&lt;employee-readable rationale&gt;",
+    "matched_signals": ["&lt;phrase from the request&gt;"],
+    "competing_topics": {},
+    "team_scope": "&lt;what this team handles&gt;"
+  },
+  "review_recommended": false,
+  "confidence_note": "Decision margin is a ranking signal, not a calibrated probability.",
+  "decision_margin": 0.0
+}</code></pre>
+
+                <h3>Errors</h3>
+                <div class="table-wrap">
+                  <table class="endpoint-table compact">
+                    <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="method-tag">400</span></td><td>Invalid JSON, invalid fields or an empty request. The body is <code>{ "error": "…" }</code>.</td></tr>
+                      <tr><td><span class="method-tag">413</span></td><td>The request body exceeds the 64 KB server limit.</td></tr>
+                      <tr><td><span class="method-tag">503</span></td><td>The model artifact is not available in this deployment.</td></tr>
+                      <tr><td><span class="method-tag">500</span></td><td>Inference failed. The message is intentionally generic.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="doc-copy">The client disables duplicate submissions, preserves form values on failure, and shows a specific next step for each status.</p>
+              </section>
+
+              <section class="panel doc-section" aria-labelledby="local-title">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Local workflow</p>
+                    <h2 id="local-title">Run and test the workspace</h2>
+                  </div>
+                </div>
+                <h3>Build the model and start the service</h3>
+                <pre tabindex="0" aria-label="Local setup commands"><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python train_model.py
+python app.py</code></pre>
+                <p class="doc-copy">The service binds to <code>127.0.0.1:8000</code> by default and serves this screen, <code>/api/predict</code> and <code>/api/health</code> from the same origin.</p>
+                <h3>Run the automated tests</h3>
+                <pre tabindex="0" aria-label="Test command"><code>python -m unittest discover -s tests -v</code></pre>
+                <h3>Deploy to Vercel</h3>
+                <pre tabindex="0" aria-label="Vercel deployment commands"><code>vercel link
+vercel deploy
+vercel deploy --prod</code></pre>
+                <p class="doc-copy">The trained <code>model.joblib</code> is included in the serverless bundle. Raw input data and evaluation material are excluded by <code>.vercelignore</code>.</p>
+              </section>
+
+              <section class="panel doc-section" aria-labelledby="data-title">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Data handling</p>
+                    <h2 id="data-title">Privacy and publication</h2>
+                  </div>
+                </div>
+                <p>This is an assessment prototype, not a production records system. It has no authentication, no persistence and no access control beyond the deployment itself.</p>
+                <ul class="bullet-list">
+                  <li>Do not enter customer names, phone numbers, addresses or account identifiers.</li>
+                  <li>Request bodies are not written to service logs; only request metadata is logged.</li>
+                  <li>The public workspace shows no customer records, request volumes, uptime or live accuracy.</li>
+                  <li>The supplied operations policy restricts operational data sharing; the repository owner made the publication decision for this assessment.</li>
+                </ul>
+              </section>
+            </div>
+
+            <aside class="doc-side">
+              <section class="panel" aria-labelledby="limits-title">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Known limitations</p>
+                    <h2 id="limits-title">Read before relying on a result</h2>
+                  </div>
+                </div>
+                <ul class="limit-list">
+                  <li>The router suggests a queue; it does not dispatch, contact a customer or create a ticket.</li>
+                  <li>The decision margin is a ranking gap, not a calibrated probability.</li>
+                  <li>Evaluation measures historical label agreement, not real-world misroute reduction.</li>
+                  <li>The model is a trusted pickle artifact. Load only the bundle produced by this project’s <code>train_model.py</code>.</li>
+                  <li>There is no authentication or rate limiting. Do not treat this deployment as production infrastructure.</li>
+                </ul>
+              </section>
+
+              <section class="callout" aria-labelledby="docs-note-title">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+                <div>
+                  <h2 id="docs-note-title">Repository documents</h2>
+                  <p><code>docs/design.md</code> records the design system. <code>docs/api-contract.md</code> records the API contract. <code>README.md</code> covers setup, testing and deployment.</p>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Kestrel Home <span aria-hidden="true">·</span> Service intelligence</span>
+        <span>Suggestions support the service desk · Employee review required</span>
+      </footer>
+    </div>
   </div>
+
+  <noscript>
+    <div class="noscript">This workspace needs JavaScript for navigation and routing suggestions. The API remains available at <code>/api/predict</code> and <code>/api/health</code>.</div>
+  </noscript>
 </body>
 </html>

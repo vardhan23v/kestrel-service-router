@@ -16,3 +16,5 @@ tests/__pycache__/
 *-README.txt
 .vercel
 .env*
+
+.DS_Store
